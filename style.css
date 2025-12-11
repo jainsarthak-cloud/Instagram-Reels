@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'helvetica neue';
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+main {
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    overflow: auto;
+    scroll-snap-type: y mandatory;
+
+
+}
+
+.page {
+    height: 100%;
+    width: 350px;
+    /* background-color: white; */
+    margin: 0 auto;
+
+}
+
+.all-reels {
+    height: 100%;
+    width: 100%;
+    border-radius: 10px;
+    background-color: antiquewhite;
+
+}
+
+.reel {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    margin-bottom: 10px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.reel video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.bottom {
+    position: absolute;
+    width: 100%;
+    padding: 30px 15px;
+    bottom: 0;
+    background: linear-gradient(transparent, black);
+}
+
+.bottom .user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.bottom .user h4 {
+    color: white;
+    font-size: 13px;
+}
+
+.bottom p {
+    font-size: 12px;
+    color: #ddd;
+    font-weight: 500;
+}
+
+.bottom .user button {
+    padding: 2px 5px;
+    font-size: 11px;
+    border: 1px solid white;
+    background-color: transparent;
+    border-radius: 3px;
+    color: white;
+    cursor: pointer;
+}
+
+.bottom img {
+    height: 25px;
+    width: 25px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+.right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    position: absolute;
+    right: -16%;
+    padding: 10px;
+
+    bottom: 0;
+    padding-bottom: 100px;
+}
+
+.right i {
+    font-size: 22px;
+    color: white;
+    font-weight: 500;
+
+}
+
+.right h6 {
+    font-weight: 500;
+    font-size: 12px;
+    color: white;
+}
+
+.like-btn,
+.comment-btn,
+.share-btn {
+    /* background-color: red; */
+    cursor: pointer;
+}
+
+
+.right h5,
+.right h6 {
+    pointer-events: none;
+}
+
+#liked {
+    color: red;
+}
+
+
+.volume-btn,
+.menu-btn {
+    cursor: pointer;
+}

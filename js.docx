@@ -1,0 +1,143 @@
+const reels = [
+    {
+        video: "./video1.mp4",
+        likesCount: 100,
+        isLiked: false,
+        commentCount: 312,
+        shareCount: 51,
+        isFollowed: false,
+        caption: "Night city vibes while editing code.",
+        username: "nightcoder",
+        userProfile: "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg",
+        isMuted: false
+    },
+    {
+        video: "./video2.mp4",
+        likesCount: 9800,
+        isLiked: true,
+        commentCount: 145,
+        shareCount: 29,
+        isFollowed: true,
+        caption: "Minimal desk setup dreams.",
+        username: "techminimalist",
+        userProfile: "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg",
+        isMuted: true
+    },
+    {
+        video: "./hero.mp4",
+        likesCount: 43210,
+        isLiked: false,
+        commentCount: 902,
+        shareCount: 118,
+        isFollowed: true,
+        caption: "POV your React app finally compiles.",
+        username: "reactlord",
+        userProfile: "https://images.pexels.com/photos/1704488/pexels-photo-1704488.jpeg",
+        isMuted: false
+    },
+    {
+        video: "./video1.mp4",
+        likesCount: 7200,
+        isLiked: false,
+        commentCount: 78,
+        shareCount: 17,
+        isFollowed: false,
+        caption: "When GSAP timing works exactly right.",
+        username: "motionjunkie",
+        userProfile: "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg",
+        isMuted: true
+    },
+    {
+        video: "./video2.mp4",
+        likesCount: 30110,
+        isLiked: true,
+        commentCount: 402,
+        shareCount: 60,
+        isFollowed: true,
+        caption: "Morning routine before grinding code.",
+        username: "devlifestyle",
+        userProfile: "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg",
+        isMuted: false
+    }
+];
+
+
+var allReels = document.querySelector('.all-reels')
+
+function addData() {
+
+    var sum = ''
+
+    reels.forEach(function (elem, idx) {
+
+        sum += `<div class="reel">
+                    <video autoplay loop src="${elem.video}"></video>
+                    <div class="bottom">
+                        <div class="user">
+                            <img src="${elem.userProfile}"
+                                alt="">
+                            <h4>@${elem.username}</h4>
+                            <button class='follow-btn' id=${idx}>${elem.isFollowed ? 'Unfollow' : 'Follow'}</button>
+                        </div>
+                        <div class="caption">
+                            <p>${elem.caption}</p>
+                        </div>
+                    </div>
+                    <div class="right">
+                        <div id=${idx} class="like-btn">
+                            <h5>${elem.isLiked ? '<i id="liked" class="ri-heart-3-fill"></i>' : '<i class="ri-heart-3-line"></i>'}</h5>
+                            <h6>${elem.likesCount}</h6>
+                        </div>
+                        <div class="comment-btn">
+                            <h5><i class="ri-chat-1-line"></i></h5>
+                            <h6>${elem.commentCount}</h6>
+                        </div>
+                        <div class="share-btn">
+                            <h5><i class="ri-share-forward-line"></i></h5>
+                            <h6>${elem.shareCount}</h6>
+                        </div>
+                        <div class="menu-btn">
+                            <h5><i class="ri-more-2-fill"></i></h5>
+                        </div>
+                    </div>
+                </div>`
+    })
+
+    allReels.innerHTML = sum
+
+
+}
+
+addData()
+
+allReels.addEventListener('click', function (dets) {
+
+    var selectedReel = reels[dets.target.id]
+
+    if (dets.target.className == 'like-btn') {
+        if (selectedReel.isLiked) {
+            selectedReel.likesCount--
+            selectedReel.isLiked = false
+            addData()
+        } else {
+            selectedReel.likesCount++
+            selectedReel.isLiked = true
+            addData()
+        }
+    }
+
+    if (dets.target.className == 'follow-btn') {
+        if (selectedReel.isFollowed) {
+            selectedReel.isFollowed = false
+            addData()
+        } else {
+            selectedReel.isFollowed = true
+            addData()
+        }
+    }
+
+
+
+
+
+})
